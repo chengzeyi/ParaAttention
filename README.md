@@ -1,10 +1,12 @@
 # ParaAttention
 
-[Blazing Fast FLUX-dev with LoRAs](https://wavespeed.ai/models/wavespeed-ai/flux-dev-lora)
-
-[Blazing Fast Wan 2.1 T2V with LoRAs](https://wavespeed.ai/models/wavespeed-ai/wan-2.1/t2v-480p)
-
-[Blazing Fast Wan 2.1 I2V with LoRAs](https://wavespeed.ai/models/wavespeed-ai/wan-2.1/i2v-480p)
+> **From the author of `ParaAttention`:** [WaveSpeedAI](https://wavespeed.ai/?utm_source=github&utm_medium=readme&utm_campaign=ParaAttention) — generate AI images and videos in the browser or through one API, no GPU required.
+>
+> [**AI Image Generator**](https://wavespeed.ai/image-generator?utm_source=github&utm_medium=readme&utm_campaign=ParaAttention) ·
+> [**AI Video Generator**](https://wavespeed.ai/video-generator?utm_source=github&utm_medium=readme&utm_campaign=ParaAttention) ·
+> [**Model catalog & API**](https://wavespeed.ai/models?utm_source=github&utm_medium=readme&utm_campaign=ParaAttention) ·
+> [Python SDK](https://github.com/WaveSpeedAI/wavespeed-python) ·
+> [ComfyUI nodes](https://github.com/WaveSpeedAI/wavespeed-comfyui)
 
 Context parallel attention that accelerates DiT model inference with dynamic caching,
 supporting both [**Ulysses Style**](https://arxiv.org/abs/2309.14509) and [**Ring Style**](https://arxiv.org/abs/2310.01889) parallelism.
@@ -302,4 +304,25 @@ torchrun --nproc_per_node=2 test.py
 
 ```bash
 pytest tests --html=report.html --self-contained-html
+```
+
+# Running models without a local GPU
+
+`ParaAttention` speeds up DiT inference on your own GPUs. If you don't have them to spare,
+[WaveSpeedAI](https://wavespeed.ai/?utm_source=github&utm_medium=readme&utm_campaign=ParaAttention) is a hosted platform for AI image and
+video generation, with a pay-as-you-go API.
+
+- [AI Image Generator](https://wavespeed.ai/image-generator?utm_source=github&utm_medium=readme&utm_campaign=ParaAttention) and
+  [AI Video Generator](https://wavespeed.ai/video-generator?utm_source=github&utm_medium=readme&utm_campaign=ParaAttention) — run in the browser, no install
+- [Model catalog](https://wavespeed.ai/models?utm_source=github&utm_medium=readme&utm_campaign=ParaAttention) — every model has a playground and a copy-paste API snippet
+- From code: `pip install wavespeed` ([Python SDK](https://github.com/WaveSpeedAI/wavespeed-python)),
+  the [JavaScript SDK](https://github.com/WaveSpeedAI/wavespeed-javascript) or the
+  [CLI](https://github.com/WaveSpeedAI/wavespeed-cli)
+- From ComfyUI: [wavespeed-comfyui](https://github.com/WaveSpeedAI/wavespeed-comfyui)
+
+```python
+import wavespeed  # export WAVESPEED_API_KEY=...
+
+output = wavespeed.run("wavespeed-ai/z-image/turbo", {"prompt": "a lighthouse at dawn"})
+print(output["outputs"][0])
 ```
