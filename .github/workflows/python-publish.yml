@@ -41,6 +41,7 @@ jobs:
         python -m pip install --upgrade pip
         pip install build 'setuptools>=64' 'setuptools_scm>=8'
     - name: Build package
-      run: python -m build --sdist -n
+      # sdist and a pure-Python wheel, so installs no longer build from source
+      run: python -m build --sdist --wheel -n
     - name: Publish package
       uses: pypa/gh-action-pypi-publish@release/v1

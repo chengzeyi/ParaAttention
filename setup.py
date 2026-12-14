@@ -53,7 +53,9 @@ setup(
             "hypothesis",  # Fail to import hypothesis in common_utils, tests are not derandomized
             #
             "transformers",
-            "diffusers @ git+https://github.com/huggingface/diffusers",  # wan currently requires installing from source
+            # A plain requirement: pip 26.3+ refuses a PyPI distribution that declares a direct URL
+            # dependency (even in an extra), which made every para-attn release uninstallable there.
+            "diffusers",
             "accelerate",
             "peft",
             "protobuf",
